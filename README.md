@@ -17,10 +17,11 @@ This codebase includes:
 - End-to-end PPO baseline training code
 - Evaluation scripts for navigation, hovering, trajectory tracking, multi-cylinder avoidance, and diameter-transfer cases
 - Cleaned environment implementations under `env_new/`
+- A cleaned Processing/Lilypad CFD backend under `PinballCFD_server_new/`
 - A lightweight reviewer demo under `review_demo/`
 - Demonstration videos under `video/`
 
-Large CFD assets and pretrained checkpoints can be stored outside this repository and resolved through environment variables. See [EXTERNAL_ASSETS.md](EXTERNAL_ASSETS.md).
+Large pretrained checkpoint collections can be stored outside this repository and resolved through environment variables. See [EXTERNAL_ASSETS.md](EXTERNAL_ASSETS.md).
 
 ## Key Features
 
@@ -75,10 +76,11 @@ Demonstrates long-range navigation with simultaneous obstacle avoidance in a com
 ├── test_multi_cylinder_avoid.py
 ├── run_fixed_benchmark_pairs.py
 ├── env_new/
+├── PinballCFD_server_new/
 ├── review_demo/
 ├── video/
-├── README_train_examples_EN.md
-├── README_test_examples_EN.md
+├── README_train_examples.md
+├── README_test_examples.md
 ├── EXTERNAL_ASSETS.md
 ├── requirements.txt
 └── environment.yml
@@ -125,7 +127,7 @@ sudo apt install xvfb
 
 ### 4. Provide External Assets
 
-Full training and evaluation runs require CFD server folders and pretrained checkpoints. The code can find them either inside this repository, in a parent directory, or through environment variables:
+This repository includes the cleaned `PinballCFD_server_new/` backend used by the navigation and obstacle-avoidance experiments. Full training and evaluation runs may still require pretrained checkpoints or optional legacy CFD assets. The code can find these assets either inside this repository, in a parent directory, or through environment variables:
 
 ```bash
 export NAV_SERVER_ROOT=/path/to/folder/containing/PinballCFD_server_dirs
@@ -168,7 +170,7 @@ python3 train_e2e.py START_ID TRAIN_TIMES
 
 Detailed training examples are provided in:
 
-- [README_train_examples_EN.md](README_train_examples_EN.md)
+- [README_train_examples.md](README_train_examples.md)
 
 ## Main Evaluation Entry Points
 
@@ -182,13 +184,13 @@ python3 test_free_upstream_configs.py --id 1
 
 Detailed evaluation examples are provided in:
 
-- [README_test_examples_EN.md](README_test_examples_EN.md)
+- [README_test_examples.md](README_test_examples.md)
 
 ## Environment Documentation
 
 Environment classes and task-specific settings are documented in:
 
-- [env_new/README_EN.md](env_new/README_EN.md)
+- [env_new/README.md](env_new/README.md)
 
 ## Outputs
 
@@ -205,5 +207,5 @@ Generated training and evaluation artifacts are written to ignored output folder
 
 - `review_demo/` is the recommended lightweight entry point for fast visual inspection.
 - The root repository contains the fuller training and evaluation code.
-- Pretrained model release and full CFD asset release can be handled through external links or by placing `models/` and `PinballCFD_server*/` directories next to this repository.
+- `PinballCFD_server_new/` is bundled as a cleaned release backend; optional legacy CFD assets and large pretrained model collections can still be supplied externally.
 - DOI, license, and citation metadata should be finalized before public archival release.

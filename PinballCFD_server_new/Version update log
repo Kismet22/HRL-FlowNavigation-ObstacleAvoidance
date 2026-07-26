@@ -1,0 +1,5 @@
+Version update log
+
+- The server records states before the flow reaches the stable phase.
+- Boundary-proximity action handling was adjusted for navigation experiments.
+- Single-action and Ct limits can be enabled during early stabilization.
